@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CURASYNC | Room Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="rooms">
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">CURASYNC</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="center-page">
+    <section class="panel reveal">
+      <h1>Book Hospital Room</h1>
+      <p class="lead compact">Reserve ICU, Deluxe, or General ward rooms for admitted patients.</p>
+
+      <form id="roomForm" class="form-grid two-col">
+        <label>
+          Patient Name
+          <input type="text" id="roomPatient" required />
+        </label>
+        <label>
+          Room Type
+          <select id="roomType" required>
+            <option>ICU</option>
+            <option>Deluxe</option>
+            <option>General Ward</option>
+            <option>Private Suite</option>
+          </select>
+        </label>
+        <label>
+          Check-In
+          <input type="date" id="checkIn" required />
+        </label>
+        <label>
+          Check-Out
+          <input type="date" id="checkOut" required />
+        </label>
+        <button type="submit" class="btn">Confirm Booking</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Room Type</th>
+              <th>Check-In</th>
+              <th>Check-Out</th>
+            </tr>
+          </thead>
+          <tbody id="roomTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

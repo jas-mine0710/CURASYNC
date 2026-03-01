@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CURASYNC | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="login">
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">CURASYNC</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="rooms.html">Rooms</a>
+    </nav>
+  </header>
+
+  <main class="center-page">
+    <section class="panel reveal narrow">
+      <h1>Secure Login</h1>
+      <p class="lead compact">Choose your access type: Admin, Doctor, or Appointment Desk.</p>
+
+      <form id="loginForm" class="form-grid">
+        <label>
+          Staff ID
+          <input type="text" id="staffId" placeholder="Enter staff ID" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" placeholder="Enter password" required />
+        </label>
+        <label>
+          Login Role
+          <select id="role" required>
+            <option value="Admin">Admin</option>
+            <option value="Doctor">Doctor</option>
+            <option value="Appointment Desk">Appointment Desk</option>
+          </select>
+        </label>
+        <button type="submit" class="btn">Login to CURASYNC</button>
+      </form>
+      <p id="loginMessage" class="message"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

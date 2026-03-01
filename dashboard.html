@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CURASYNC | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">CURASYNC</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="rooms.html">Book Rooms</a>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <section class="panel reveal">
+      <h1>Operations Dashboard</h1>
+      <p class="lead compact">
+        Signed in role:
+        <strong id="currentRole">General Access</strong>
+      </p>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Save Patient Details</h2>
+      <form id="patientForm" class="form-grid two-col">
+        <label>
+          Patient Name
+          <input type="text" id="patientName" required />
+        </label>
+        <label>
+          Age
+          <input type="number" id="patientAge" min="0" required />
+        </label>
+        <label>
+          Gender
+          <select id="patientGender" required>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Condition
+          <input type="text" id="patientCondition" required />
+        </label>
+        <button type="submit" class="btn">Save Patient</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Condition</th>
+            </tr>
+          </thead>
+          <tbody id="patientTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Doctors Details</h2>
+      <form id="doctorForm" class="form-grid two-col">
+        <input type="hidden" id="doctorEditIndex" value="-1" />
+        <label>
+          Doctor Name
+          <input type="text" id="doctorName" required />
+        </label>
+        <label>
+          Specialization
+          <input type="text" id="doctorSpecialization" required />
+        </label>
+        <label>
+          Experience
+          <input type="text" id="doctorExperience" placeholder="e.g. 12 Years" required />
+        </label>
+        <label>
+          Branch
+          <input type="text" id="doctorBranch" required />
+        </label>
+        <div class="actions-row">
+          <button type="submit" id="doctorSubmitBtn" class="btn">Add Doctor</button>
+          <button type="button" id="doctorCancelBtn" class="btn btn-outline hidden">Cancel Edit</button>
+        </div>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Doctor Name</th>
+              <th>Specialization</th>
+              <th>Experience</th>
+              <th>Branch</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="doctorTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Appointment Details</h2>
+      <form id="appointmentForm" class="form-grid two-col">
+        <input type="hidden" id="appointmentEditIndex" value="-1" />
+        <label>
+          Patient
+          <input type="text" id="appointmentPatient" required />
+        </label>
+        <label>
+          Doctor
+          <input type="text" id="appointmentDoctor" required />
+        </label>
+        <label>
+          Department
+          <input type="text" id="appointmentDepartment" required />
+        </label>
+        <label>
+          Date
+          <input type="date" id="appointmentDate" required />
+        </label>
+        <label>
+          Time
+          <input type="time" id="appointmentTime" required />
+        </label>
+        <label>
+          Status
+          <select id="appointmentStatus" required>
+            <option>Confirmed</option>
+            <option>Pending</option>
+            <option>Rescheduled</option>
+            <option>Cancelled</option>
+          </select>
+        </label>
+        <div class="actions-row">
+          <button type="submit" id="appointmentSubmitBtn" class="btn">Add Appointment</button>
+          <button type="button" id="appointmentCancelBtn" class="btn btn-outline hidden">Cancel Edit</button>
+        </div>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Department</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Medication Reminder</h2>
+      <form id="reminderForm" class="form-grid two-col">
+        <label>
+          Patient Name
+          <input type="text" id="reminderPatient" required />
+        </label>
+        <label>
+          Medication
+          <input type="text" id="medicationName" required />
+        </label>
+        <label>
+          Reminder Date
+          <input type="date" id="reminderDate" required />
+        </label>
+        <label>
+          Reminder Time
+          <input type="time" id="reminderTime" required />
+        </label>
+        <button type="submit" class="btn">Add Reminder</button>
+      </form>
+      <ul id="reminderList" class="pill-list"></ul>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Hospital Revenue Analytics</h2>
+      <canvas id="revenueChart" height="120"></canvas>
+    </section>
+  </main>
+</body>
+</html>
